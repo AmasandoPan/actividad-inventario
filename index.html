@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Actividad</title>
+  </head>
+
+  <body>
+    <script>
+      let inventario = [
+        "Pocion de Curacion",
+        "Pocion de Mana",
+        "Pocion Mixta",
+        "Elixir de Curacion",
+        "Pocion de Rapidez",
+        "Pocion de Fuerza",
+      ];
+
+      let preciosBase = [100, 150, 200, 500, 200, 350];
+
+      const iva = 0.19;
+
+      // Motor de calculos
+
+      function calcularPrecioFinal(monto, descuento) {
+        function calcularIva() {
+          return monto * iva;
+        }
+
+        let impuesto = calcularIva();
+
+        let ahorro = monto * (descuento / 100);
+
+        return monto + impuesto - ahorro;
+      }
+
+      function mostrarCatalogo() {
+        for (i = 0; i < inventario.length; i++) {
+          console.log(
+            "Items en el inventario y sus precios: ",
+            inventario[i],
+            "$",
+            preciosBase[i]
+          );
+        }
+
+        let buscarPocion = "Pocion de Fuerza";
+
+        let k = 0;
+
+        let encontrar = false;
+
+        while (k < inventario.length && !encontrar) {
+          if (inventario[k] === buscarPocion) {
+            console.log("Item encontrado: ", inventario[k]);
+
+            encontrar = true;
+          } k++; 
+
+          
+        }
+        return "Reporte finalizado"
+      }
+
+      let mostrar = mostrarCatalogo();
+
+      console.log(mostrar);
+    </script>
+  </body>
+</html>
